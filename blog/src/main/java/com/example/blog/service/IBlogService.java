@@ -1,17 +1,20 @@
 package com.example.blog.service;
 
 import com.example.blog.model.Blog;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import java.util.List;
-import java.util.Optional;
+public interface IBlogService extends IGenerateService<Blog> {
 
-public interface IBlogService {
+    // Paging + sorting
+    Page<Blog> findAll(org.springframework.data.domain.Pageable pageable);
 
-    List<Blog> findAll();
+    // Search with paging
+    Page<Blog> searchByTitle(String title, Pageable pageable);
 
-    Optional<Blog> findById(Long id);
+    // Find by category id with paging
+    Page<Blog> findByCategory(Long categoryId, Pageable pageable);
 
-    void save(Blog blog);
-
-    void delete(Long id);
+    // Đếm tổng số blog
+    long countBlogs();
 }

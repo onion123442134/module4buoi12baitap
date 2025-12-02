@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Blog List</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        form input[type="text"] {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        form button {
+            padding: 8px 16px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #45a049;
+        }
+
+        .actions {
+            margin-bottom: 20px;
+        }
+
+        .actions a button {
+            padding: 8px 12px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .actions a button:hover {
+            background-color: #1976d2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .pagination {
+            text-align: center;
+        }
+
+        .pagination a {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 0 5px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .pagination a:hover {
+            background-color: #1976d2;
+        }
+
+        .pagination span {
+            padding: 8px 12px;
+            margin: 0 5px;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Danh sách Blog</h2>
+
+    <form th:action="@{/blogs/search}" method="get">
+        <input type="text" name="search" th:value="${search}" placeholder="Search blog...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="actions">
+        <a th:href="@{/blogs/create}"><button>+ Thêm Blog</button></a>
+        <a th:href="@{/categories}"><button>+ Thêm Category</button></a>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="b : ${blogs}">
+            <td th:text="${b.id}"></td>
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.category.name}"></td>
+            <td>
+                <a th:href="@{/blogs/{id}(id=${b.id})}">View</a> |
+                <a th:href="@{/blogs/update/{id}(id=${b.id})}">Edit</a> |
+                <a th:href="@{/blogs/delete/{id}(id=${b.id})}" onclick="return confirm('Delete this blog?')">Delete</a>
+            </td>
+        </tr>
+    </table>
+
+    <div class="pagination" th:if="${blogs.totalPages > 1}">
+        <a th:if="${blogs.hasPrevious()}" th:href="@{/blogs/page(page=${blogs.number - 1})}">Prev</a>
+        <span th:text="${blogs.number + 1}"></span> /
+        <span th:text="${blogs.totalPages}"></span>
+        <a th:if="${blogs.hasNext()}" th:href="@{/blogs/page(page=${blogs.number + 1})}">Next</a>
+    </div>
+</div>
+
+</body>
+</html>

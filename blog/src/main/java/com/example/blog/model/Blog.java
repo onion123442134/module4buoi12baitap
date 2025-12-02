@@ -3,7 +3,9 @@ package com.example.blog.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "blog")
 public class Blog {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -13,10 +15,13 @@ public class Blog {
     @Lob
     private String content;
 
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
+
     public Blog() {}
 
-    // getters setters
-
+    // getters & setters
     public Long getId() {
         return id;
     }
@@ -39,5 +44,13 @@ public class Blog {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }
