@@ -5,13 +5,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 public interface IBlogRepository extends JpaRepository<Blog, Long> {
 
-    // Tìm blog theo tiêu đề (ignore case) with paging
     Page<Blog> findByTitleContainingIgnoreCase(String title, Pageable pageable);
 
-    // Tìm blog theo categoryId with paging
     Page<Blog> findByCategoryId(Long categoryId, Pageable pageable);
 
-    // JpaRepository already provides: Page<Blog> findAll(Pageable pageable);
+    List<Blog> findByTitleContaining(String keyword);
 }

@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
+@CrossOrigin("*")
 @RequestMapping("/api/blogs")
 public class BlogRestController {
 
@@ -57,5 +58,21 @@ public class BlogRestController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(blog.get());
+    }
+    @GetMapping("/search")
+    public ResponseEntity<Page<Blog>> search(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "0") int page) {
+        Pageable pageable = PageRequest.of(page, 5);
+        Page<Blog> blogs;
+        if (keyword == null || keyword.trim().isEmpty()) {
+            blogs = blogService.findAll(pageable);
+        } else {
+            blogs = blogService.searchByTitle(keyword, pageable);
+        }
+        if (blogs.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(blogs);
     }
 }

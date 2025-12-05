@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog List</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Danh sách Blog</h2>
+
+    <form onsubmit="searchBlog(); return false;">
+        <input type="text" id="search" placeholder="Search blog...">
+        <button>Search</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody id="blogTable"></tbody>
+    </table>
+
+    <div id="pageInfo"></div>
+
+    <button id="loadMoreBtn">Tải thêm</button>
+
+</div>
+
+</body>
+</html>
